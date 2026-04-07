@@ -61,14 +61,12 @@ class MultiTaskPerceptionModel(nn.Module):
         loc  = _load(VGG11Localizer(in_channels=in_channels), localizer_path)
         unet = _load(VGG11UNet(num_classes=seg_classes, in_channels=in_channels), unet_path)
 
-        #  encoder: averaged weights ─
+        # use classifier encoder for cls+seg, separate for loc
         self.encoder = VGG11Encoder(in_channels=in_channels)
-        avg_sd = _average_state_dicts(
-            clf.encoder.state_dict(),
-            loc.encoder.state_dict(),
-            unet.encoder.state_dict(),
-        )
-        self.encoder.load_state_dict(avg_sd)
+        self.encoder.load_state_dict(clf.encoder.state_dict())
+
+        self.loc_encoder = VGG11Encoder(in_channels=in_channels)
+        self.loc_encoder.load_state_dict(loc.encoder.state_dict())
 
         #  heads (keep each head's trained weights) 
         self.cls_pool = nn.AdaptiveAvgPool2d((7, 7))
@@ -97,8 +95,9 @@ class MultiTaskPerceptionModel(nn.Module):
         c = self.cls_pool(bottleneck).view(x.size(0), -1)
         cls_logits = self.cls_head(c)
 
-        #  branch 
-        l = self.loc_pool(bottleneck).view(x.size(0), -1)
+        # loc branch uses separate encoder
+        loc_bottleneck = self.loc_encoder(x, return_features=False)
+        l = self.loc_pool(loc_bottleneck).view(x.size(0), -1)
         bbox = self.loc_head(l).clamp(0.0, float(self.IMG_SIZE))
 
         #  branch 
