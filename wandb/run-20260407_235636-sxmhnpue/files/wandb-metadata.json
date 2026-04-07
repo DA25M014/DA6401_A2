@@ -1,0 +1,54 @@
+{
+  "os": "macOS-15.1-arm64-arm-64bit-Mach-O",
+  "python": "CPython 3.13.5",
+  "startedAt": "2026-04-07T18:26:36.334152Z",
+  "args": [
+    "--task",
+    "classification",
+    "--epochs",
+    "60",
+    "--lr",
+    "1e-4",
+    "--dropout",
+    "0.5",
+    "--batch-size",
+    "32",
+    "--workers",
+    "0",
+    "--project",
+    "da6401-assignment2",
+    "--run-name",
+    "cls-v9-noclip"
+  ],
+  "program": "/Users/rekha/da6401_a2/train.py",
+  "codePath": "train.py",
+  "codePathLocal": "train.py",
+  "git": {
+    "remote": "https://github.com/DA25M014/DA6401_A2.git",
+    "commit": "b260e71780d60963537eba0e2409f039fe47b046"
+  },
+  "email": "da25m014@smail.iitm.ac.in",
+  "root": "/Users/rekha/da6401_a2",
+  "host": "Mac.mshome.net",
+  "executable": "/Users/rekha/da6401_a2/venv/bin/python",
+  "cpu_count": 14,
+  "cpu_count_logical": 14,
+  "disk": {
+    "/": {
+      "total": "494384795648",
+      "used": "159056109568"
+    }
+  },
+  "memory": {
+    "total": "25769803776"
+  },
+  "apple": {
+    "name": "Apple M4 Pro",
+    "ecpuCores": 4,
+    "pcpuCores": 10,
+    "gpuCores": 20,
+    "memoryGb": 24,
+    "ramTotalBytes": "25769803776"
+  },
+  "writerId": "wmn2pzs3a56gd4b40tk542088zc8rx3g"
+}
