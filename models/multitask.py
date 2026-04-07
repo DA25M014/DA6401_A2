@@ -68,6 +68,9 @@ class MultiTaskPerceptionModel(nn.Module):
         self.loc_encoder = VGG11Encoder(in_channels=in_channels)
         self.loc_encoder.load_state_dict(loc.encoder.state_dict())
 
+        self.seg_encoder = VGG11Encoder(in_channels=in_channels)
+        self.seg_encoder.load_state_dict(unet.encoder.state_dict())
+
         #  heads (keep each head's trained weights) 
         self.cls_pool = nn.AdaptiveAvgPool2d((7, 7))
         self.cls_head = clf.classifier
@@ -89,7 +92,7 @@ class MultiTaskPerceptionModel(nn.Module):
             dict with keys ''classification'', ''localization'',
             ''segmentation''.
         '''
-        bottleneck, skip_maps = self.encoder(x, return_features=True)
+        bottleneck = self.encoder(x, return_features=False)
 
         #  branch 
         c = self.cls_pool(bottleneck).view(x.size(0), -1)
@@ -100,12 +103,13 @@ class MultiTaskPerceptionModel(nn.Module):
         l = self.loc_pool(loc_bottleneck).view(x.size(0), -1)
         bbox = self.loc_head(l).clamp(0.0, float(self.IMG_SIZE))
 
-        #  branch 
-        h = bottleneck
-        num_stages = self.encoder.NUM_STAGES
+        # seg branch uses separate encoder
+        seg_bottleneck, seg_skips = self.seg_encoder(x, return_features=True)
+        h = seg_bottleneck
+        num_stages = self.seg_encoder.NUM_STAGES
         for lvl_idx, dec_block in enumerate(self.seg_decoder):
             skip_key = f"block{num_stages - lvl_idx}"
-            h = dec_block(h, skip_maps[skip_key])
+            h = dec_block(h, seg_skips[skip_key])
         h = self.seg_drop(h)
         seg_logits = self.seg_head(h)
 
