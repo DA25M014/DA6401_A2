@@ -107,6 +107,11 @@ def save_checkpoint(model, optimizer, scheduler, epoch, metric, best_metric,
 
     payload = {
         "state_dict": model.state_dict(),
+        "best_metric": best_metric,
+    }
+    # full checkpoint for resume
+    full_payload = {
+        "state_dict": model.state_dict(),
         "optimizer": optimizer.state_dict(),
         "scheduler": scheduler.state_dict(),
         "epoch": epoch,
@@ -117,13 +122,13 @@ def save_checkpoint(model, optimizer, scheduler, epoch, metric, best_metric,
     # Always save best
     if is_best:
         best_path = f"checkpoints/{task_name}.pth"
-        torch.save(payload, best_path)
+        torch.save(payload, best_path)  # slim
         print(f"  [SAVED] Best {task_name} saved (metric={best_metric:.4f})")
 
     # Periodic save every PERIODIC_INTERVAL epochs
     if epoch % PERIODIC_INTERVAL == 0:
         periodic_path = f"checkpoints/{task_name}_epoch{epoch}.pth"
-        torch.save(payload, periodic_path)
+        torch.save(full_payload, periodic_path)  # full for resume
         print(f"  [CKPT] Periodic checkpoint: {periodic_path}")
 
         # Clean old periodic checkpoints (keep only last KEEP_LAST_N)
@@ -150,7 +155,7 @@ def load_checkpoint(model, optimizer, scheduler, task_name: str, device):
         return 1, 0.0   # no checkpoint found, start fresh
 
     print(f"  [RESUME] Resuming from {ckpt_path}")
-    ckpt = torch.load(ckpt_path, map_location=device)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
     model.load_state_dict(ckpt["state_dict"])
     if "optimizer" in ckpt:
         optimizer.load_state_dict(ckpt["optimizer"])
@@ -195,7 +200,7 @@ def load_pretrained_encoder(model, ckpt_path: str):
     if not ckpt_path or not os.path.exists(ckpt_path):
         print(f"  [INFO] No pretrained encoder at {ckpt_path}, training from scratch.")
         return
-    ckpt = torch.load(ckpt_path, map_location="cpu")
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
     sd = ckpt.get("state_dict", ckpt)
     encoder_sd = {k.replace("encoder.", ""): v for k, v in sd.items() if k.startswith("encoder.")}
     missing, unexpected = model.encoder.load_state_dict(encoder_sd, strict=False)
@@ -258,8 +263,8 @@ def train_classifier(args):
                     setattr(parent, parts[-1], nn.Identity())
         print("  [ABLATION] Removed all BatchNorm layers.")
 
-    criterion = nn.CrossEntropyLoss()
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=5e-4)
+    criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
+    optimizer = torch.optim.Adam(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=1e-6)
 
     best_f1 = 0.0
@@ -278,7 +283,6 @@ def train_classifier(args):
             logits = model(images)
             loss = criterion(logits, labels)
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=5.0)
             optimizer.step()
             running_loss += loss.item() * images.size(0)
 
@@ -440,7 +444,7 @@ def train_segmentation(args):
         load_pretrained_encoder(model, args.pretrained_encoder)
     freeze_encoder(model, args.freeze_mode)
 
-    ce_loss = nn.CrossEntropyLoss()
+    ce_loss = nn.CrossEntropyLoss(label_smoothing=0.1)
 
     # Differential LR
     param_groups = get_param_groups(model, encoder_lr=args.lr * 0.1,
@@ -542,15 +546,15 @@ def train_multitask(args):
     from models.multitask import _average_state_dicts
 
     clf = VGG11Classifier(num_classes=37)
-    clf_ckpt = torch.load("checkpoints/classifier.pth", map_location="cpu")
+    clf_ckpt = torch.load("checkpoints/classifier.pth", map_location="cpu", weights_only=False)
     clf.load_state_dict(clf_ckpt.get("state_dict", clf_ckpt))
 
     loc = VGG11Localizer()
-    loc_ckpt = torch.load("checkpoints/localizer.pth", map_location="cpu")
+    loc_ckpt = torch.load("checkpoints/localizer.pth", map_location="cpu", weights_only=False)
     loc.load_state_dict(loc_ckpt.get("state_dict", loc_ckpt))
 
     seg = VGG11UNet(num_classes=3)
-    seg_ckpt = torch.load("checkpoints/unet.pth", map_location="cpu")
+    seg_ckpt = torch.load("checkpoints/unet.pth", map_location="cpu", weights_only=False)
     seg.load_state_dict(seg_ckpt.get("state_dict", seg_ckpt))
 
     # Build a simple multi-task wrapper for training
@@ -595,10 +599,10 @@ def train_multitask(args):
 
     model = _MTModel().to(device)
 
-    cls_criterion = nn.CrossEntropyLoss()
+    cls_criterion = nn.CrossEntropyLoss(label_smoothing=0.1)
     mse_loss_fn = nn.MSELoss()
     iou_loss_fn = IoULoss(reduction="mean")
-    seg_ce = nn.CrossEntropyLoss()
+    seg_ce = nn.CrossEntropyLoss(label_smoothing=0.1)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=args.epochs, eta_min=1e-7)

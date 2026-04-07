@@ -1,0 +1,1 @@
+{"_timestamp":1.775528359819532e+09,"loc/train_loss":0.26138849224885713,"_runtime":3822,"loc/mean_iou":0.5360071063041687,"loc/acc@0.5":62,"loc/acc@0.75":14.000000000000002,"loc/val_loss":0.4744481189142574,"epoch":80,"_step":79,"_wandb":{"runtime":3822}}

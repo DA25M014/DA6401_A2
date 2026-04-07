@@ -32,11 +32,11 @@ def get_train_transforms():
         [
             A.Resize(IMG_SIZE, IMG_SIZE),
             A.HorizontalFlip(p=0.5),
-            A.ShiftScaleRotate(shift_limit=0.05, scale_limit=0.1, rotate_limit=15,
-                               border_mode=0, p=0.5),
-            A.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.1, p=0.5),
-            A.GaussianBlur(blur_limit=(3, 5), p=0.2),
-            A.CoarseDropout(max_holes=8, max_height=16, max_width=16, p=0.2),
+            A.Affine(translate_percent=0.05, scale=(0.9, 1.1), rotate=(-15, 15),
+                     border_mode=0, p=0.5),
+            A.ColorJitter(brightness=0.3, contrast=0.3, saturation=0.3, hue=0.05, p=0.5),
+            A.CoarseDropout(num_holes_range=(1, 4), hole_height_range=(16, 32),
+                            hole_width_range=(16, 32), p=0.3),
             A.Normalize(mean=MEAN, std=STD),
             ToTensorV2(),
         ],
@@ -112,7 +112,7 @@ class OxfordIIITPetDataset(Dataset):
         self.xml_dir = os.path.join(root, "annotations", "xmls")
 
         # Parse list file
-        list_file = os.path.join(root, "annotations", f"{split}.txt")
+        list_file = os.path.join(root, "annotations", "list.txt")
         self.samples = []  # (image_name, class_id_0indexed)
         with open(list_file, "r") as f:
             for line in f:

@@ -1,0 +1,152 @@
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 1/40  loss=3.8860  val_loss=3.6587  F1=0.0131
+  [SAVED] Best classifier saved (metric=0.0131)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 2/40  loss=3.6104  val_loss=3.6013  F1=0.0075
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 3/40  loss=3.5561  val_loss=3.5160  F1=0.0204
+  [SAVED] Best classifier saved (metric=0.0204)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 4/40  loss=3.4702  val_loss=3.4095  F1=0.0389
+  [SAVED] Best classifier saved (metric=0.0389)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 5/40  loss=3.3728  val_loss=3.2840  F1=0.0560
+  [SAVED] Best classifier saved (metric=0.0560)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 6/40  loss=3.2723  val_loss=3.2754  F1=0.0585
+  [SAVED] Best classifier saved (metric=0.0585)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 7/40  loss=3.2020  val_loss=3.1782  F1=0.0645
+  [SAVED] Best classifier saved (metric=0.0645)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 8/40  loss=3.1661  val_loss=3.1104  F1=0.1064
+  [SAVED] Best classifier saved (metric=0.1064)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 9/40  loss=3.0975  val_loss=3.0435  F1=0.1442
+  [SAVED] Best classifier saved (metric=0.1442)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 10/40  loss=3.0260  val_loss=3.0170  F1=0.1410
+  [CKPT] Periodic checkpoint: checkpoints/classifier_epoch10.pth
+  [DEL] Removed old: checkpoints/classifier_epoch10.pth
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 11/40  loss=2.9744  val_loss=2.9483  F1=0.1366
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 12/40  loss=2.9045  val_loss=2.8831  F1=0.1617
+  [SAVED] Best classifier saved (metric=0.1617)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 13/40  loss=2.8650  val_loss=2.7979  F1=0.1686
+  [SAVED] Best classifier saved (metric=0.1686)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 14/40  loss=2.8276  val_loss=2.8117  F1=0.1599
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 15/40  loss=2.7745  val_loss=2.7214  F1=0.1757
+  [SAVED] Best classifier saved (metric=0.1757)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 16/40  loss=2.7152  val_loss=2.6958  F1=0.1681
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 17/40  loss=2.6888  val_loss=2.6784  F1=0.1810
+  [SAVED] Best classifier saved (metric=0.1810)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 18/40  loss=2.6741  val_loss=2.6407  F1=0.1927
+  [SAVED] Best classifier saved (metric=0.1927)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 19/40  loss=2.6702  val_loss=2.6296  F1=0.1895
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 20/40  loss=2.6136  val_loss=2.6185  F1=0.1960
+  [SAVED] Best classifier saved (metric=0.1960)
+  [CKPT] Periodic checkpoint: checkpoints/classifier_epoch20.pth
+  [DEL] Removed old: checkpoints/classifier_epoch20.pth
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 21/40  loss=2.5837  val_loss=2.5837  F1=0.2166
+  [SAVED] Best classifier saved (metric=0.2166)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 22/40  loss=2.5595  val_loss=2.5550  F1=0.2146
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 23/40  loss=2.5336  val_loss=2.5480  F1=0.2094
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 24/40  loss=2.5222  val_loss=2.5250  F1=0.2248
+  [SAVED] Best classifier saved (metric=0.2248)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 25/40  loss=2.5309  val_loss=2.5280  F1=0.2199
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 26/40  loss=2.4924  val_loss=2.5147  F1=0.2230
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 27/40  loss=2.4817  val_loss=2.5011  F1=0.2365
+  [SAVED] Best classifier saved (metric=0.2365)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 28/40  loss=2.4594  val_loss=2.5028  F1=0.2330
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 29/40  loss=2.4872  val_loss=2.4995  F1=0.2277
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 30/40  loss=2.4714  val_loss=2.4967  F1=0.2479
+  [SAVED] Best classifier saved (metric=0.2479)
+  [CKPT] Periodic checkpoint: checkpoints/classifier_epoch30.pth
+  [DEL] Removed old: checkpoints/classifier_epoch30.pth
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 31/40  loss=2.4667  val_loss=2.4901  F1=0.2400
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 32/40  loss=2.4480  val_loss=2.4848  F1=0.2495
+  [SAVED] Best classifier saved (metric=0.2495)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 33/40  loss=2.4522  val_loss=2.4761  F1=0.2442
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 34/40  loss=2.4590  val_loss=2.4799  F1=0.2475
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 35/40  loss=2.4384  val_loss=2.4794  F1=0.2528
+  [SAVED] Best classifier saved (metric=0.2528)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 36/40  loss=2.4556  val_loss=2.4753  F1=0.2522
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 37/40  loss=2.4272  val_loss=2.4745  F1=0.2596
+  [SAVED] Best classifier saved (metric=0.2596)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 38/40  loss=2.4102  val_loss=2.4760  F1=0.2451
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 39/40  loss=2.4192  val_loss=2.4717  F1=0.2627
+  [SAVED] Best classifier saved (metric=0.2627)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 40/40  loss=2.3990  val_loss=2.4692  F1=0.2534
+  [CKPT] Periodic checkpoint: checkpoints/classifier_epoch40.pth
+  [DEL] Removed old: checkpoints/classifier_epoch40.pth
+
+Best classification F1: 0.2627

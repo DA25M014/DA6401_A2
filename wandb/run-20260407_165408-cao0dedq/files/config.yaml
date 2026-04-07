@@ -1,0 +1,102 @@
+_wandb:
+    value:
+        cli_version: 0.25.1
+        e:
+            g1dyjp4vlc4ox7946k3dzvh50hxu36hs:
+                apple:
+                    ecpuCores: 4
+                    gpuCores: 20
+                    memoryGb: 24
+                    name: Apple M4 Pro
+                    pcpuCores: 10
+                    ramTotalBytes: "25769803776"
+                    swapTotalBytes: "2147483648"
+                args:
+                    - --task
+                    - classification
+                    - --epochs
+                    - "80"
+                    - --lr
+                    - "5e-5"
+                    - --dropout
+                    - "0.5"
+                    - --batch-size
+                    - "32"
+                    - --workers
+                    - "0"
+                    - --project
+                    - da6401-assignment2
+                    - --run-name
+                    - cls-v5-extend
+                    - --resume
+                codePath: train.py
+                codePathLocal: train.py
+                cpu_count: 14
+                cpu_count_logical: 14
+                disk:
+                    /:
+                        total: "494384795648"
+                        used: "168751767552"
+                email: da25m014@smail.iitm.ac.in
+                executable: /Users/rekha/da6401_a2/venv/bin/python
+                git:
+                    commit: b5b5d80ae42d5389ab72050fbaaaf4cdcd19e0b5
+                    remote: https://github.com/DA25M014/DA6401_A2.git
+                host: Jigars-MacBook-Pro.local
+                memory:
+                    total: "25769803776"
+                os: macOS-15.1-arm64-arm-64bit-Mach-O
+                program: /Users/rekha/da6401_a2/train.py
+                python: CPython 3.13.5
+                root: /Users/rekha/da6401_a2
+                startedAt: "2026-04-07T11:24:08.685617Z"
+                writerId: g1dyjp4vlc4ox7946k3dzvh50hxu36hs
+        m: []
+        python_version: 3.13.5
+        t:
+            "1":
+                - 1
+                - 5
+                - 53
+                - 80
+            "2":
+                - 1
+                - 5
+                - 53
+                - 80
+            "3":
+                - 2
+                - 13
+                - 16
+            "4": 3.13.5
+            "5": 0.25.1
+            "12": 0.25.1
+            "13": darwin-arm64
+batch_size:
+    value: 32
+data_root:
+    value: data/oxford-iiit-pet
+dropout:
+    value: 0.5
+epochs:
+    value: 80
+freeze_mode:
+    value: none
+lr:
+    value: 5e-05
+no_batchnorm:
+    value: false
+pretrained_encoder:
+    value: null
+project:
+    value: da6401-assignment2
+resume:
+    value: true
+run_name:
+    value: cls-v5-extend
+seed:
+    value: 42
+task:
+    value: classification
+workers:
+    value: 0

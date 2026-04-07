@@ -78,7 +78,7 @@ def log_activation_distributions(args):
 
     # load model with batchnorm
     model_bn = VGG11Classifier(num_classes=37).to(device)
-    ckpt_bn = torch.load(args.ckpt, map_location=device)
+    ckpt_bn = torch.load(args.ckpt, map_location=device, weights_only=False)
     model_bn.load_state_dict(ckpt_bn.get("state_dict", ckpt_bn))
     model_bn.eval()
 
@@ -97,7 +97,7 @@ def log_activation_distributions(args):
                     parent[int(parts[-1])] = nn.Identity()
                 else:
                     setattr(parent, parts[-1], nn.Identity())
-        ckpt_nobn = torch.load(args.ckpt_nobn, map_location=device)
+        ckpt_nobn = torch.load(args.ckpt_nobn, map_location=device, weights_only=False)
         model_nobn.load_state_dict(ckpt_nobn.get("state_dict", ckpt_nobn))
         model_nobn.eval()
 
@@ -164,7 +164,7 @@ def log_feature_maps(args):
     val_ds = OxfordIIITPetDataset(args.data_root, split="trainval", transform=get_val_transforms())
 
     model = VGG11Classifier(num_classes=37).to(device)
-    ckpt = torch.load(args.ckpt, map_location=device)
+    ckpt = torch.load(args.ckpt, map_location=device, weights_only=False)
     model.load_state_dict(ckpt.get("state_dict", ckpt))
     model.eval()
 
@@ -263,7 +263,7 @@ def log_detection_table(args):
 
     # load localizer
     model = VGG11Localizer().to(device)
-    ckpt = torch.load(args.ckpt, map_location=device)
+    ckpt = torch.load(args.ckpt, map_location=device, weights_only=False)
     model.load_state_dict(ckpt.get("state_dict", ckpt))
     model.eval()
 
@@ -272,7 +272,7 @@ def log_detection_table(args):
     clf_path = args.ckpt.replace("localizer", "classifier")
     if os.path.exists(clf_path):
         clf = VGG11Classifier(num_classes=37).to(device)
-        clf_ckpt = torch.load(clf_path, map_location=device)
+        clf_ckpt = torch.load(clf_path, map_location=device, weights_only=False)
         clf.load_state_dict(clf_ckpt.get("state_dict", clf_ckpt))
         clf.eval()
 
@@ -386,7 +386,7 @@ def log_seg_samples(args):
     val_ds = OxfordIIITPetDataset(args.data_root, split="trainval", transform=get_val_transforms())
 
     model = VGG11UNet(num_classes=3).to(device)
-    ckpt = torch.load(args.ckpt, map_location=device)
+    ckpt = torch.load(args.ckpt, map_location=device, weights_only=False)
     model.load_state_dict(ckpt.get("state_dict", ckpt))
     model.eval()
 
@@ -483,17 +483,17 @@ def log_novel_pipeline(args):
 
     # load all three models
     classifier = VGG11Classifier(num_classes=37).to(device)
-    clf_ckpt = torch.load(clf_path, map_location=device)
+    clf_ckpt = torch.load(clf_path, map_location=device, weights_only=False)
     classifier.load_state_dict(clf_ckpt.get("state_dict", clf_ckpt))
     classifier.eval()
 
     localizer = VGG11Localizer().to(device)
-    loc_ckpt = torch.load(loc_path, map_location=device)
+    loc_ckpt = torch.load(loc_path, map_location=device, weights_only=False)
     localizer.load_state_dict(loc_ckpt.get("state_dict", loc_ckpt))
     localizer.eval()
 
     segmenter = VGG11UNet(num_classes=3).to(device)
-    seg_ckpt = torch.load(unet_path, map_location=device)
+    seg_ckpt = torch.load(unet_path, map_location=device, weights_only=False)
     segmenter.load_state_dict(seg_ckpt.get("state_dict", seg_ckpt))
     segmenter.eval()
 

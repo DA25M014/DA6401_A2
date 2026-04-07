@@ -47,13 +47,13 @@ class MultiTaskPerceptionModel(nn.Module):
 
         #  weights from Google Drive ─
         import gdown
-        gdown.download(id="<classifier.pth drive id>", output=classifier_path, quiet=False)
-        gdown.download(id="<localizer.pth drive id>", output=localizer_path, quiet=False)
-        gdown.download(id="<unet.pth drive id>", output=unet_path, quiet=False)
+        gdown.download(id="1PzQ_swr_KbnT4dj6Luy-ePnzx9AZ4ILU", output=classifier_path, quiet=False)
+        gdown.download(id="1kdLonqCZktTOcCnHv6nGaZSsIrD8UfVb", output=localizer_path, quiet=False)
+        gdown.download(id="16tPmdWTikvnciaqLbz62RxGQidpUsuiC", output=unet_path, quiet=False)
 
         #  and load each trained model 
         def _load(model, path):
-            ckpt = torch.load(path, map_location="cpu")
+            ckpt = torch.load(path, map_location="cpu", weights_only=False)
             model.load_state_dict(ckpt["state_dict"] if "state_dict" in ckpt else ckpt)
             return model
 

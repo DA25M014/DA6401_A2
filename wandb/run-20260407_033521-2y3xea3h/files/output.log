@@ -1,0 +1,84 @@
+/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/Users/rekha/da6401_a2/data/pets_dataset.py:39: UserWarning: Argument(s) 'max_holes, max_height, max_width' are not valid for transform CoarseDropout
+  A.CoarseDropout(max_holes=8, max_height=16, max_width=16, p=0.2),
+[CLS] Epoch 1/40  loss=15.8077  val_loss=3.6320  F1=0.0032
+  [SAVED] Best classifier saved (metric=0.0032)
+[CLS] Epoch 2/40  loss=3.6055  val_loss=3.6119  F1=0.0083
+  [SAVED] Best classifier saved (metric=0.0083)
+[CLS] Epoch 3/40  loss=3.6835  val_loss=3.9073  F1=0.0113
+  [SAVED] Best classifier saved (metric=0.0113)
+[CLS] Epoch 4/40  loss=3.8493  val_loss=3.6926  F1=0.0079
+[CLS] Epoch 5/40  loss=3.9366  val_loss=3.7932  F1=0.0131
+  [SAVED] Best classifier saved (metric=0.0131)
+[CLS] Epoch 6/40  loss=3.8365  val_loss=3.6863  F1=0.0111
+[CLS] Epoch 7/40  loss=3.7713  val_loss=3.7079  F1=0.0074
+[CLS] Epoch 8/40  loss=3.7293  val_loss=3.6419  F1=0.0175
+  [SAVED] Best classifier saved (metric=0.0175)
+[CLS] Epoch 9/40  loss=3.6504  val_loss=3.6159  F1=0.0109
+[CLS] Epoch 10/40  loss=3.5911  val_loss=3.7155  F1=0.0141
+  [CKPT] Periodic checkpoint: checkpoints/classifier_epoch10.pth
+[CLS] Epoch 11/40  loss=3.5843  val_loss=3.5760  F1=0.0123
+[CLS] Epoch 12/40  loss=3.5597  val_loss=3.5756  F1=0.0179
+  [SAVED] Best classifier saved (metric=0.0179)
+[CLS] Epoch 13/40  loss=3.5347  val_loss=3.5334  F1=0.0192
+  [SAVED] Best classifier saved (metric=0.0192)
+[CLS] Epoch 14/40  loss=3.5079  val_loss=3.4987  F1=0.0175
+[CLS] Epoch 15/40  loss=3.4851  val_loss=3.4686  F1=0.0374
+  [SAVED] Best classifier saved (metric=0.0374)
+[CLS] Epoch 16/40  loss=3.4445  val_loss=3.4528  F1=0.0316
+[CLS] Epoch 17/40  loss=3.4362  val_loss=3.4617  F1=0.0366
+[CLS] Epoch 18/40  loss=3.4277  val_loss=3.4529  F1=0.0384
+  [SAVED] Best classifier saved (metric=0.0384)
+[CLS] Epoch 19/40  loss=3.3939  val_loss=3.4497  F1=0.0438
+  [SAVED] Best classifier saved (metric=0.0438)
+[CLS] Epoch 20/40  loss=3.3694  val_loss=3.4092  F1=0.0433
+  [CKPT] Periodic checkpoint: checkpoints/classifier_epoch20.pth
+[CLS] Epoch 21/40  loss=3.3574  val_loss=3.3986  F1=0.0374
+[CLS] Epoch 22/40  loss=3.3399  val_loss=3.3870  F1=0.0478
+  [SAVED] Best classifier saved (metric=0.0478)
+[CLS] Epoch 23/40  loss=3.3212  val_loss=3.3899  F1=0.0553
+  [SAVED] Best classifier saved (metric=0.0553)
+[CLS] Epoch 24/40  loss=3.3081  val_loss=3.3770  F1=0.0596
+  [SAVED] Best classifier saved (metric=0.0596)
+Traceback (most recent call last):
+  File "/Users/rekha/da6401_a2/train.py", line 765, in <module>
+    main()
+    ~~~~^^
+  File "/Users/rekha/da6401_a2/train.py", line 753, in main
+    train_classifier(args)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/rekha/da6401_a2/train.py", line 291, in train_classifier
+    for batch in val_loader:
+                 ^^^^^^^^^^
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 500, in __iter__
+    return self._get_iterator()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 433, in _get_iterator
+    return _MultiProcessingDataLoaderIter(self)
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 1192, in __init__
+    w.start()
+    ~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/process.py", line 121, in start
+    self._popen = self._Popen(self)
+                  ~~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/context.py", line 224, in _Popen
+    return _default_context.get_context().Process._Popen(process_obj)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/context.py", line 289, in _Popen
+    return Popen(process_obj)
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/popen_spawn_posix.py", line 32, in __init__
+    super().__init__(process_obj)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/popen_fork.py", line 20, in __init__
+    self._launch(process_obj)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/popen_spawn_posix.py", line 58, in _launch
+    self.pid = util.spawnv_passfds(spawn.get_executable(),
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+                                   cmd, self._fds)
+                                   ^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/multiprocessing/util.py", line 443, in spawnv_passfds
+    errpipe_read, errpipe_write = os.pipe()
+                                  ~~~~~~~^^
+OSError: [Errno 24] Too many open files

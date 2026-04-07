@@ -1,0 +1,136 @@
+/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/core/validation.py:114: UserWarning: ShiftScaleRotate is a special case of Affine transform. Please use Affine transform instead.
+  original_init(self, **validated_kwargs)
+/Users/rekha/da6401_a2/data/pets_dataset.py:39: UserWarning: Argument(s) 'max_holes, max_height, max_width' are not valid for transform CoarseDropout
+  A.CoarseDropout(max_holes=8, max_height=16, max_width=16, p=0.2),
+  [INFO] Loaded pretrained encoder (48 keys, missing=0, unexpected=0)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+/Users/rekha/da6401_a2/train.py:362: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  valid = torch.tensor(has_bbox, dtype=torch.bool, device=device)
+/Users/rekha/da6401_a2/train.py:391: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  valid = torch.tensor(has_bbox, dtype=torch.bool, device=device)
+[LOC] Epoch 1/80  loss=0.6411  mIoU=0.3885  Acc@0.5=31.6%  Acc@0.75=2.5%
+  [SAVED] Best localizer saved (metric=31.6364)
+[LOC] Epoch 2/80  loss=0.6046  mIoU=0.4110  Acc@0.5=36.2%  Acc@0.75=1.8%
+  [SAVED] Best localizer saved (metric=36.1818)
+[LOC] Epoch 3/80  loss=0.5718  mIoU=0.4327  Acc@0.5=42.0%  Acc@0.75=3.1%
+  [SAVED] Best localizer saved (metric=42.0000)
+[LOC] Epoch 4/80  loss=0.5490  mIoU=0.4487  Acc@0.5=45.8%  Acc@0.75=4.2%
+  [SAVED] Best localizer saved (metric=45.8182)
+[LOC] Epoch 5/80  loss=0.5305  mIoU=0.4565  Acc@0.5=46.2%  Acc@0.75=6.2%
+  [SAVED] Best localizer saved (metric=46.1818)
+[LOC] Epoch 6/80  loss=0.5195  mIoU=0.4708  Acc@0.5=52.0%  Acc@0.75=8.7%
+  [SAVED] Best localizer saved (metric=52.0000)
+[LOC] Epoch 7/80  loss=0.5015  mIoU=0.4784  Acc@0.5=51.8%  Acc@0.75=8.9%
+[LOC] Epoch 8/80  loss=0.4898  mIoU=0.4821  Acc@0.5=52.9%  Acc@0.75=8.5%
+  [SAVED] Best localizer saved (metric=52.9091)
+[LOC] Epoch 9/80  loss=0.4836  mIoU=0.4816  Acc@0.5=53.5%  Acc@0.75=7.1%
+  [SAVED] Best localizer saved (metric=53.4545)
+[LOC] Epoch 10/80  loss=0.4744  mIoU=0.4879  Acc@0.5=54.0%  Acc@0.75=8.5%
+  [SAVED] Best localizer saved (metric=54.0000)
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch10.pth
+[LOC] Epoch 11/80  loss=0.4633  mIoU=0.4862  Acc@0.5=51.8%  Acc@0.75=8.0%
+[LOC] Epoch 12/80  loss=0.4566  mIoU=0.5004  Acc@0.5=57.3%  Acc@0.75=10.5%
+  [SAVED] Best localizer saved (metric=57.2727)
+[LOC] Epoch 13/80  loss=0.4504  mIoU=0.5019  Acc@0.5=57.3%  Acc@0.75=9.6%
+  [SAVED] Best localizer saved (metric=57.2727)
+[LOC] Epoch 14/80  loss=0.4394  mIoU=0.5006  Acc@0.5=56.0%  Acc@0.75=10.5%
+[LOC] Epoch 15/80  loss=0.4314  mIoU=0.5072  Acc@0.5=58.2%  Acc@0.75=9.6%
+  [SAVED] Best localizer saved (metric=58.1818)
+[LOC] Epoch 16/80  loss=0.4233  mIoU=0.5049  Acc@0.5=58.7%  Acc@0.75=9.6%
+  [SAVED] Best localizer saved (metric=58.7273)
+[LOC] Epoch 17/80  loss=0.4175  mIoU=0.5069  Acc@0.5=56.9%  Acc@0.75=10.7%
+[LOC] Epoch 18/80  loss=0.4083  mIoU=0.5106  Acc@0.5=57.3%  Acc@0.75=10.5%
+[LOC] Epoch 19/80  loss=0.4067  mIoU=0.5094  Acc@0.5=58.7%  Acc@0.75=10.5%
+  [SAVED] Best localizer saved (metric=58.7273)
+[LOC] Epoch 20/80  loss=0.4018  mIoU=0.5111  Acc@0.5=59.5%  Acc@0.75=10.7%
+  [SAVED] Best localizer saved (metric=59.4545)
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch20.pth
+[LOC] Epoch 21/80  loss=0.3951  mIoU=0.5110  Acc@0.5=58.9%  Acc@0.75=10.2%
+[LOC] Epoch 22/80  loss=0.3879  mIoU=0.5104  Acc@0.5=59.1%  Acc@0.75=11.5%
+[LOC] Epoch 23/80  loss=0.3794  mIoU=0.5104  Acc@0.5=59.5%  Acc@0.75=11.1%
+  [SAVED] Best localizer saved (metric=59.4545)
+[LOC] Epoch 24/80  loss=0.3736  mIoU=0.5147  Acc@0.5=59.5%  Acc@0.75=10.0%
+  [SAVED] Best localizer saved (metric=59.4545)
+[LOC] Epoch 25/80  loss=0.3733  mIoU=0.5164  Acc@0.5=60.0%  Acc@0.75=11.3%
+  [SAVED] Best localizer saved (metric=60.0000)
+[LOC] Epoch 26/80  loss=0.3727  mIoU=0.5097  Acc@0.5=58.2%  Acc@0.75=9.3%
+[LOC] Epoch 27/80  loss=0.3633  mIoU=0.5146  Acc@0.5=60.4%  Acc@0.75=10.9%
+  [SAVED] Best localizer saved (metric=60.3636)
+[LOC] Epoch 28/80  loss=0.3557  mIoU=0.5149  Acc@0.5=59.1%  Acc@0.75=10.9%
+[LOC] Epoch 29/80  loss=0.3505  mIoU=0.5213  Acc@0.5=61.1%  Acc@0.75=13.1%
+  [SAVED] Best localizer saved (metric=61.0909)
+[LOC] Epoch 30/80  loss=0.3475  mIoU=0.5204  Acc@0.5=60.5%  Acc@0.75=12.5%
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch30.pth
+  [DEL] Removed old: checkpoints/localizer_epoch10.pth
+[LOC] Epoch 31/80  loss=0.3481  mIoU=0.5206  Acc@0.5=60.7%  Acc@0.75=11.6%
+[LOC] Epoch 32/80  loss=0.3423  mIoU=0.5217  Acc@0.5=61.1%  Acc@0.75=13.5%
+  [SAVED] Best localizer saved (metric=61.0909)
+[LOC] Epoch 33/80  loss=0.3365  mIoU=0.5236  Acc@0.5=61.6%  Acc@0.75=12.0%
+  [SAVED] Best localizer saved (metric=61.6364)
+[LOC] Epoch 34/80  loss=0.3391  mIoU=0.5185  Acc@0.5=59.8%  Acc@0.75=13.1%
+[LOC] Epoch 35/80  loss=0.3294  mIoU=0.5234  Acc@0.5=60.9%  Acc@0.75=13.5%
+[LOC] Epoch 36/80  loss=0.3250  mIoU=0.5243  Acc@0.5=61.5%  Acc@0.75=12.4%
+[LOC] Epoch 37/80  loss=0.3224  mIoU=0.5243  Acc@0.5=61.3%  Acc@0.75=12.2%
+[LOC] Epoch 38/80  loss=0.3189  mIoU=0.5248  Acc@0.5=61.6%  Acc@0.75=13.1%
+  [SAVED] Best localizer saved (metric=61.6364)
+[LOC] Epoch 39/80  loss=0.3158  mIoU=0.5230  Acc@0.5=60.0%  Acc@0.75=12.7%
+[LOC] Epoch 40/80  loss=0.3156  mIoU=0.5285  Acc@0.5=62.0%  Acc@0.75=12.9%
+  [SAVED] Best localizer saved (metric=62.0000)
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch40.pth
+  [DEL] Removed old: checkpoints/localizer_epoch20.pth
+[LOC] Epoch 41/80  loss=0.3149  mIoU=0.5282  Acc@0.5=62.4%  Acc@0.75=12.7%
+  [SAVED] Best localizer saved (metric=62.3636)
+[LOC] Epoch 42/80  loss=0.3079  mIoU=0.5294  Acc@0.5=62.0%  Acc@0.75=13.1%
+[LOC] Epoch 43/80  loss=0.3081  mIoU=0.5295  Acc@0.5=61.5%  Acc@0.75=14.2%
+[LOC] Epoch 44/80  loss=0.3063  mIoU=0.5314  Acc@0.5=62.0%  Acc@0.75=12.9%
+[LOC] Epoch 45/80  loss=0.3016  mIoU=0.5278  Acc@0.5=60.9%  Acc@0.75=13.3%
+[LOC] Epoch 46/80  loss=0.2987  mIoU=0.5282  Acc@0.5=60.7%  Acc@0.75=13.1%
+[LOC] Epoch 47/80  loss=0.2948  mIoU=0.5314  Acc@0.5=60.9%  Acc@0.75=13.6%
+[LOC] Epoch 48/80  loss=0.2923  mIoU=0.5314  Acc@0.5=62.4%  Acc@0.75=14.0%
+  [SAVED] Best localizer saved (metric=62.3636)
+[LOC] Epoch 49/80  loss=0.2917  mIoU=0.5307  Acc@0.5=62.0%  Acc@0.75=13.3%
+[LOC] Epoch 50/80  loss=0.2899  mIoU=0.5308  Acc@0.5=60.9%  Acc@0.75=13.5%
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch50.pth
+  [DEL] Removed old: checkpoints/localizer_epoch30.pth
+[LOC] Epoch 51/80  loss=0.2853  mIoU=0.5292  Acc@0.5=60.5%  Acc@0.75=12.0%
+[LOC] Epoch 52/80  loss=0.2837  mIoU=0.5327  Acc@0.5=61.6%  Acc@0.75=14.0%
+[LOC] Epoch 53/80  loss=0.2781  mIoU=0.5320  Acc@0.5=61.5%  Acc@0.75=12.4%
+[LOC] Epoch 54/80  loss=0.2799  mIoU=0.5319  Acc@0.5=61.1%  Acc@0.75=13.1%
+[LOC] Epoch 55/80  loss=0.2796  mIoU=0.5323  Acc@0.5=61.3%  Acc@0.75=13.5%
+[LOC] Epoch 56/80  loss=0.2789  mIoU=0.5337  Acc@0.5=61.6%  Acc@0.75=13.5%
+[LOC] Epoch 57/80  loss=0.2747  mIoU=0.5339  Acc@0.5=62.0%  Acc@0.75=14.5%
+[LOC] Epoch 58/80  loss=0.2730  mIoU=0.5343  Acc@0.5=62.7%  Acc@0.75=13.1%
+  [SAVED] Best localizer saved (metric=62.7273)
+[LOC] Epoch 59/80  loss=0.2734  mIoU=0.5328  Acc@0.5=61.6%  Acc@0.75=13.5%
+[LOC] Epoch 60/80  loss=0.2701  mIoU=0.5347  Acc@0.5=62.4%  Acc@0.75=14.0%
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch60.pth
+  [DEL] Removed old: checkpoints/localizer_epoch40.pth
+[LOC] Epoch 61/80  loss=0.2698  mIoU=0.5337  Acc@0.5=61.3%  Acc@0.75=14.5%
+[LOC] Epoch 62/80  loss=0.2667  mIoU=0.5343  Acc@0.5=62.2%  Acc@0.75=14.9%
+[LOC] Epoch 63/80  loss=0.2644  mIoU=0.5347  Acc@0.5=63.3%  Acc@0.75=14.0%
+  [SAVED] Best localizer saved (metric=63.2727)
+[LOC] Epoch 64/80  loss=0.2629  mIoU=0.5356  Acc@0.5=62.9%  Acc@0.75=14.4%
+[LOC] Epoch 65/80  loss=0.2627  mIoU=0.5343  Acc@0.5=62.0%  Acc@0.75=14.4%
+[LOC] Epoch 66/80  loss=0.2589  mIoU=0.5351  Acc@0.5=63.3%  Acc@0.75=13.6%
+  [SAVED] Best localizer saved (metric=63.2727)
+[LOC] Epoch 67/80  loss=0.2578  mIoU=0.5351  Acc@0.5=62.5%  Acc@0.75=13.6%
+[LOC] Epoch 68/80  loss=0.2590  mIoU=0.5343  Acc@0.5=62.4%  Acc@0.75=14.2%
+[LOC] Epoch 69/80  loss=0.2607  mIoU=0.5366  Acc@0.5=62.7%  Acc@0.75=13.6%
+[LOC] Epoch 70/80  loss=0.2602  mIoU=0.5363  Acc@0.5=63.1%  Acc@0.75=14.5%
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch70.pth
+  [DEL] Removed old: checkpoints/localizer_epoch50.pth
+[LOC] Epoch 71/80  loss=0.2602  mIoU=0.5354  Acc@0.5=62.2%  Acc@0.75=14.0%
+[LOC] Epoch 72/80  loss=0.2563  mIoU=0.5362  Acc@0.5=62.5%  Acc@0.75=14.5%
+[LOC] Epoch 73/80  loss=0.2578  mIoU=0.5365  Acc@0.5=62.9%  Acc@0.75=14.2%
+[LOC] Epoch 74/80  loss=0.2589  mIoU=0.5355  Acc@0.5=61.8%  Acc@0.75=14.4%
+[LOC] Epoch 75/80  loss=0.2597  mIoU=0.5356  Acc@0.5=62.4%  Acc@0.75=14.0%
+[LOC] Epoch 76/80  loss=0.2577  mIoU=0.5362  Acc@0.5=62.5%  Acc@0.75=13.8%
+[LOC] Epoch 77/80  loss=0.2589  mIoU=0.5356  Acc@0.5=62.4%  Acc@0.75=13.8%
+[LOC] Epoch 78/80  loss=0.2573  mIoU=0.5356  Acc@0.5=61.8%  Acc@0.75=14.2%
+[LOC] Epoch 79/80  loss=0.2567  mIoU=0.5357  Acc@0.5=62.2%  Acc@0.75=14.5%
+[LOC] Epoch 80/80  loss=0.2614  mIoU=0.5360  Acc@0.5=62.0%  Acc@0.75=14.0%
+  [CKPT] Periodic checkpoint: checkpoints/localizer_epoch80.pth
+  [DEL] Removed old: checkpoints/localizer_epoch60.pth
+
+Best localization Acc@0.5: 63.3%
