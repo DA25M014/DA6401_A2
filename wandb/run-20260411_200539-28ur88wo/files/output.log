@@ -1,0 +1,67 @@
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 1/50  loss=4.4665  val_loss=3.6150  F1=0.0040
+  [SAVED] Best classifier saved (metric=0.0040)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 2/50  loss=3.5924  val_loss=3.5994  F1=0.0086
+  [SAVED] Best classifier saved (metric=0.0086)
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 3/50  loss=3.5830  val_loss=3.5999  F1=0.0073
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 4/50  loss=3.5840  val_loss=3.6014  F1=0.0061
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 5/50  loss=3.5807  val_loss=3.5993  F1=0.0066
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 6/50  loss=3.5803  val_loss=3.5947  F1=0.0053
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 7/50  loss=3.5764  val_loss=3.5797  F1=0.0054
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+[CLS] Epoch 8/50  loss=3.5570  val_loss=3.5579  F1=0.0064
+/Users/rekha/da6401_a2/data/pets_dataset.py:173: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  trimap = torch.tensor(transformed["mask"], dtype=torch.long)
+Traceback (most recent call last):
+  File "/Users/rekha/da6401_a2/train.py", line 769, in <module>
+    main()
+    ~~~~^^
+  File "/Users/rekha/da6401_a2/train.py", line 757, in main
+    train_classifier(args)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/rekha/da6401_a2/train.py", line 279, in train_classifier
+    for batch in train_loader:
+                 ^^^^^^^^^^^^
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 741, in __next__
+    data = self._next_data()
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py", line 801, in _next_data
+    data = self._dataset_fetcher.fetch(index)  # may raise StopIteration
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py", line 54, in fetch
+    data = [self.dataset[idx] for idx in possibly_batched_index]
+            ~~~~~~~~~~~~^^^^^
+  File "/Users/rekha/da6401_a2/data/pets_dataset.py", line 166, in __getitem__
+    transformed = self.transform(
+        image=image,
+    ...<2 lines>...
+        bbox_labels=[class_id],
+    )
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/core/composition.py", line 610, in __call__
+    data = t(**data)
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/core/transforms_interface.py", line 273, in __call__
+    return self.apply_with_params(params, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/core/transforms_interface.py", line 310, in apply_with_params
+    target_function(ensure_contiguous_output(arg), **params),
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/augmentations/pixel/transforms.py", line 4175, in apply
+    img = self.transforms[i](img, color_transforms[i])
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/augmentations/pixel/functional.py", line 1804, in adjust_hue_torchvision
+    return _adjust_hue_torchvision_uint8(img, factor)
+  File "/Users/rekha/da6401_a2/venv/lib/python3.13/site-packages/albumentations/augmentations/pixel/functional.py", line 1784, in _adjust_hue_torchvision_uint8
+    return cv2.cvtColor(img, cv2.COLOR_HSV2RGB)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

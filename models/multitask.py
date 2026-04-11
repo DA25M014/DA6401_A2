@@ -47,7 +47,7 @@ class MultiTaskPerceptionModel(nn.Module):
 
         #  weights from Google Drive ─
         import gdown
-        gdown.download(id="1csra8z4FGZEo-XI670-C6WC1EcLhyU-8", output=classifier_path, quiet=False)
+        gdown.download(id="1YhqieAut_QdSiMKydtkQ2LywUZkx3q0a", output=classifier_path, quiet=False)
         gdown.download(id="1kdLonqCZktTOcCnHv6nGaZSsIrD8UfVb", output=localizer_path, quiet=False)
         gdown.download(id="16tPmdWTikvnciaqLbz62RxGQidpUsuiC", output=unet_path, quiet=False)
 

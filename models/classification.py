@@ -41,18 +41,13 @@ class VGG11Classifier(nn.Module):
             nn.Linear(4096, num_classes),
         )
 
-        # FC weight setup
+        # FC head weights
         for layer in self.classifier:
             if hasattr(layer, 'weight') and layer.weight.dim() > 1:
                 nn.init.normal_(layer.weight, mean=0.0, std=0.01)
             if hasattr(layer, 'bias') and layer.bias is not None:
                 layer.bias.data.zero_()
 
-        # init FC head for stable training
-        for m in self.classifier.modules():
-            if isinstance(m, nn.Linear):
-                nn.init.normal_(m.weight, 0, 0.01)
-                nn.init.constant_(m.bias, 0)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         '''
