@@ -5,3 +5,4 @@ __pycache__/
 data/oxford-iiit-pet/
 checkpoints/*.pth
 novel_images/
+wandb/

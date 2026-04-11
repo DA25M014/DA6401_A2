@@ -1,4 +1,0 @@
-  [RESUME] Resuming from checkpoints/classifier_epoch90.pth
-  [RESUME] Resuming at epoch 91, best_metric=0.3074
-
-Best classification F1: 0.3074

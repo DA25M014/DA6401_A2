@@ -1,1 +1,0 @@
-{"_timestamp":1.775596379750143e+09,"_wandb":{"runtime":5813},"_runtime":5813,"_step":59,"cls/train_loss":1.008194900654365,"cls/val_loss":1.4355259863304788,"cls/macro_f1":0.7335909166560362,"epoch":60}

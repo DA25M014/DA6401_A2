@@ -1,1 +1,0 @@
-{"_timestamp":1.7755353269590669e+09,"seg/dice_score":0.7606433057158754,"seg/pixel_accuracy":0.8494255109757617,"_runtime":6958,"seg/train_loss":0.5113359043360366,"_step":59,"_wandb":{"runtime":6958},"seg/val_loss":0.4346484196358833,"epoch":60}
