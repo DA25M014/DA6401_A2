@@ -1,19 +1,7 @@
-'''U-Net–style semantic segmentation with VGG-11 contracting path.
+'''U-Net segmentation with VGG-11 encoder.
 
-Loss function justification (for the W&B report):
-    We combine Cross-Entropy with a soft Dice term.  CE provides well-behaved
-    per-pixel gradients even early in training, while the Dice component
-    directly optimises the evaluation metric (Dice Similarity Coefficient)
-    and counteracts the class imbalance inherent in trimaps - background
-    pixels vastly outnumber foreground and boundary pixels, so plain CE
-    would learn a trivial "predict background everywhere" solution.
-
-Architectural notes:
-    * The decoder mirrors the five encoder stages symmetrically.
-    * Each upsampling step uses 'ConvTranspose2d' (learnable, as required)
-      - no bilinear interpolation or unpooling.
-    * Skip connections concatenate encoder feature maps with the upsampled
-      decoder maps **along the channel axis** before the next convolution.
+Symmetric decoder with ConvTranspose2d upsampling and skip connections.
+Loss: CE + soft Dice to handle class imbalance in trimaps.
 '''
 
 import torch

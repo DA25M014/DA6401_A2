@@ -1,13 +1,6 @@
 '''Classification head for the 37-breed Oxford-IIIT Pet task.
 
-Dropout rationale:
-    CustomDropout is applied after each of the two hidden fully-connected
-    layers (4096-dim).  These layers hold ~120 M of the model's ~134 M
-    parameters and are highly prone to memorisation.  Placing dropout here
-    (and NOT in the convolutional encoder) follows the original VGG paper's
-    practice and allows the encoder's spatial feature hierarchy to remain
-    deterministic, which benefits the downstream localization and
-    segmentation heads that share the same backbone.
+VGG11 encoder + adaptive pool + 3-layer FC classifier with dropout.
 '''
 
 import torch

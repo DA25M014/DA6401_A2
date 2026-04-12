@@ -1,22 +1,7 @@
-'''Single-object head localizer on the Oxford-IIIT Pet dataset.
+'''Bounding box localizer for Oxford-IIIT Pet dataset.
 
-Output is '(x_centre, y_centre, width, height)' in **pixel coordinates**
-of the resized 224x224 input (not normalised).
-
-Key design choices that differ from naive approaches:
-    * The final linear layer's bias is initialised to the image centre and a
-      typical head-ROI size so that the untrained model already predicts a
-      reasonable bounding box.  This dramatically accelerates convergence
-      because the MSE + IoU loss landscape starts near a sensible minimum
-      rather than a random point.
-    * Outputs are clamped to '[0, IMG_SIZE]' instead of passed through
-      sigmoid x IMG_SIZE.  Sigmoid squashes gradients near 0 and 1, making
-      it difficult for the network to predict boxes that touch the image
-      edges.  Hard clamping preserves full gradient magnitude for all valid
-      box positions.
-    * Dropout in the regression head is kept lower (capped at 0.3) than in
-      the classification head because stochastic masking adds variance to
-      continuous regression targets, slowing convergence.
+Output: (cx, cy, w, h) in pixel coordinates of the 224x224 input.
+Uses clamped output instead of sigmoid to preserve gradient at edges.
 '''
 
 import torch

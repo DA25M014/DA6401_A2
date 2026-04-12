@@ -1,18 +1,7 @@
-'''Reusable custom layers - CustomDropout.
+'''Custom layers - CustomDropout with inverted scaling.
 
-Inverted dropout is implemented via Bernoulli sampling rather than the more
-common threshold-on-uniform approach.  During training each activation is
-independently retained with probability '1 - p' and then scaled by
-'1 / (1 - p)' so that expected values are preserved.  At evaluation time
-the layer becomes a no-op.
-
-Dropout placement rationale (for the report):
-    Dropout is inserted after the ReLU activations in the fully-connected
-    classifier / regressor heads.  Placing it here (rather than in the
-    convolutional backbone) targets the parameters most susceptible to
-    overfitting - the dense layers contain ~90 % of the total parameter
-    budget but see every spatial location collapsed into a single vector,
-    making memorisation easy.
+Bernoulli masking with 1/(1-p) scaling during training.
+Identity during eval.
 '''
 
 import torch

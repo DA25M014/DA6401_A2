@@ -447,8 +447,7 @@ def log_seg_samples(args):
 
     wandb.log({"Q2.6/segmentation_samples": table})
 
-    # log explanation text about Dice vs Pixel Accuracy
-    # this is critical for marks - mathematical justification
+    # Dice vs Pixel Accuracy explanation
     explanation = (
         "Pixel Accuracy = (correctly classified pixels) / (total pixels). "
         "In trimaps, background class dominates (often >70% of pixels). "
@@ -511,7 +510,7 @@ def log_novel_pipeline(args):
         print(f"Novel image directory '{novel_dir}' not found. Skipping Q2.7.")
         return
 
-    columns = ["Pipeline Output", "Predicted Breed", "Confidence", "Top 3 Breeds", "Bbox (cxcywh)", "Segmentation Mask"]
+    columns = ["Pipeline Output", "Predicted Breed", "Confidence", "Bbox (cxcywh)", "Segmentation Mask"]
     table = wandb.Table(columns=columns)
 
     for fname in sorted(os.listdir(novel_dir))[:3]:
@@ -536,10 +535,6 @@ def log_novel_pipeline(args):
         cls_idx = pred_cls.item()
         breed = BREED_NAMES[cls_idx] if cls_idx < len(BREED_NAMES) else str(cls_idx)
         confidence = conf_val.item()
-
-        # top-3 predictions
-        top3_vals, top3_idxs = probs[0].topk(3)
-        top3_str = ', '.join([f"{BREED_NAMES[i]}({v:.1%})" for v, i in zip(top3_vals.tolist(), top3_idxs.tolist())])
 
         # create 3-panel figure: classification + bbox + segmentation
         img_show = denormalize(transformed["image"])
@@ -579,7 +574,6 @@ def log_novel_pipeline(args):
             wandb.Image(fig),
             breed,
             round(confidence, 4),
-            top3_str,
             str(np.round(bbox, 1)),
             wandb.Image(fig_seg),
         )
