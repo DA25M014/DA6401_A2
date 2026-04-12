@@ -303,8 +303,21 @@ def train_classifier(args):
         macro_f1 = f1_score(all_labels, all_preds, average="macro")
         scheduler.step()
 
+        # Q2.1: Log conv3 activation std
+        model.eval()
+        _hook_out = {}
+        def _hook(m, inp, out):
+            _hook_out["act"] = out.detach()
+        _h = model.encoder.conv_stages[2][0][0].register_forward_hook(_hook)
+        with torch.no_grad():
+            _sample = next(iter(val_loader))["image"].to(device)
+            model(_sample)
+        _h.remove()
+        _act_std = _hook_out["act"].std().item() if "act" in _hook_out else 0.0
+        gen_gap = train_loss - val_loss
         wandb.log({"cls/train_loss": train_loss, "cls/val_loss": val_loss,
-                    "cls/macro_f1": macro_f1, "epoch": epoch})
+                    "cls/macro_f1": macro_f1, "cls/conv3_activation_std": _act_std,
+                    "cls/generalization_gap": gen_gap, "epoch": epoch})
         print(f"[CLS] Epoch {epoch}/{args.epochs}  loss={train_loss:.4f}  "
               f"val_loss={val_loss:.4f}  F1={macro_f1:.4f}")
 
