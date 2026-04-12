@@ -10,7 +10,7 @@
 
 |   |   |
 |---|---|
-| 📊 **W&B Report** | [View Report](https://wandb.ai/da25m014-iitm/da6401-assignment2/reports/DA6401-Assignment-2-Visual-Perception-Pipeline--VmlldzoxNjQ5Nzg4Ng) |
+| 📊 **W&B Report** | [View Report](https://api.wandb.ai/links/da25m014-iitm/ee73ad37) |
 | 💻 **GitHub Repo** | [View Code](https://github.com/DA25M014/DA6401_A2) |
 
 ---
@@ -96,7 +96,7 @@ gdown
 
 **DA25M014** · M.Tech · IIT Madras
 
-[GitHub](https://github.com/DA25M014/DA6401_A2) · [W&B Report](https://wandb.ai/da25m014-iitm/da6401-assignment2/reports/DA6401-Assignment-2-Visual-Perception-Pipeline--VmlldzoxNjQ5Nzg4Ng)
+[GitHub](https://github.com/DA25M014/DA6401_A2) · [W&B Report](https://api.wandb.ai/links/da25m014-iitm/ee73ad37)
 
 ---
 
